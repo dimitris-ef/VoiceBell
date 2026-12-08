@@ -1,0 +1,152 @@
+{
+  "name": "voicebell",
+  "productName": "VoiceBell",
+  "version": "0.1.0",
+  "description": "Your AI agents tell you out loud when they finish or need you, and you answer by voice, typing, or from your phone. Local voice, local speech-to-text, MCP server included.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "ai-agents",
+    "text-to-speech",
+    "speech-to-text",
+    "notifications",
+    "electron"
+  ],
+  "license": "MIT",
+  "author": "VoiceBell contributors",
+  "homepage": "https://github.com/OWNER/voicebell#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OWNER/voicebell.git"
+  },
+  "bugs": {
+    "url": "https://github.com/OWNER/voicebell/issues"
+  },
+  "main": "src/entry.js",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "voicebell": "bell.mjs"
+  },
+  "scripts": {
+    "start": "electron .",
+    "mcp": "node mcp/server.mjs",
+    "test:mcp": "node scripts/test-mcp.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.0",
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "kokoro-js": "^1.2.1",
+    "qrcode": "^1.5.4",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.voicebell",
+    "productName": "VoiceBell",
+    "executableName": "voicebell",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "package.json",
+      "src/**",
+      "mcp/**",
+      "bell.mjs",
+      "!**/*.map",
+      "!node_modules/onnxruntime-node/bin/napi-v3/darwin/**",
+      "!node_modules/onnxruntime-node/bin/napi-v3/*/arm64/**"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "files": [
+        "!node_modules/onnxruntime-node/bin/napi-v3/linux/**"
+      ],
+      "artifactName": "VoiceBell-${version}-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "VoiceBell-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "VoiceBell-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "synopsis": "AI agents tell you out loud when they finish or need you",
+      "artifactName": "VoiceBell-${version}-${arch}.${ext}",
+      "files": [
+        "!node_modules/onnxruntime-node/bin/napi-v3/win32/**",
+        "!node_modules/onnxruntime-node/bin/napi-v3/linux/x64/libonnxruntime_providers_cuda.so",
+        "!node_modules/onnxruntime-node/bin/napi-v3/linux/x64/libonnxruntime_providers_tensorrt.so"
+      ],
+      "maintainer": "VoiceBell contributors"
+    },
+    "deb": {
+      "depends": [
+        "libnotify4",
+        "libxtst6",
+        "libnss3"
+      ]
+    }
+  }
+}

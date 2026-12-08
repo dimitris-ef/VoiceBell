@@ -1,0 +1,11 @@
+node_modules/
+dist/
+out/
+*.log
+.env
+.env.*
+config.json
+attachments/
+models/
+.DS_Store
+Thumbs.db
