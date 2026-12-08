@@ -36,7 +36,8 @@
     "icon": "node scripts/make-icon.mjs",
     "dist": "electron-builder",
     "dist:win": "electron-builder --win",
-    "dist:linux": "electron-builder --linux"
+    "dist:linux": "electron-builder --linux",
+    "test:cache": "node scripts/test-model-cache.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^3.7.0",

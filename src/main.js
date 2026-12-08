@@ -88,6 +88,8 @@ worker.on('message', (msg) => {
   } else if (msg.type === 'stt-ready') {
     sttReady = true;
     log(`speech-to-text loaded in ${(msg.loadMs / 1000).toFixed(1)}s`);
+  } else if (msg.type === 'log') {
+    log(msg.message);
   } else if (msg.type === 'init-error') {
     log(`${msg.what} failed to load: ${msg.message}`);
     send('status', { error: `Local ${msg.what} failed to load: ${msg.message}` });

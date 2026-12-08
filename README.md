@@ -40,7 +40,7 @@ Download from the [Releases](../../releases) page:
 | Linux (Debian/Ubuntu) | `VoiceBell-x.y.z-amd64.deb` | `sudo apt install ./VoiceBell-*.deb` |
 | Linux | `VoiceBell-x.y.z-x64.tar.gz` | Unpack anywhere, run `voicebell`. |
 
-**First run:** VoiceBell downloads its local models once (about **330 MB** voice + **150 MB** speech-to-text) into its settings folder. After that it works offline.
+**First run:** VoiceBell downloads its local models once (about **330 MB** voice + **150 MB** speech-to-text) into its settings folder. After that it works offline. If the download gets cut off, VoiceBell deletes the half-downloaded files and fetches them again on the next start.
 
 > The builds are not code-signed yet, so Windows SmartScreen may warn you. Click "More info" → "Run anyway".
 
