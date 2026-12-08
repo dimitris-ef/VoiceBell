@@ -99,8 +99,10 @@ export function cleanInterrupted(cacheDir, { trustUnknown = false } = {}) {
  * Wrap global fetch so every model download is journaled and checked for
  * length. Returns a function that removes the wrapper.
  * @param {string} cacheDir
+ * @param {(p: {file: string, loaded: number, total: number|null, done: boolean}) => void} [onProgress]
+ *   Called while a model file downloads (at most about 4 times a second per file).
  */
-export function guardDownloads(cacheDir) {
+export function guardDownloads(cacheDir, onProgress) {
   const realFetch = globalThis.fetch;
   globalThis.fetch = async function guardedFetch(input, init) {
     const response = await realFetch(input, init);
@@ -117,15 +119,23 @@ export function guardDownloads(cacheDir) {
     entries[file] = expected;
     writeJournal(cacheDir, entries);
 
-    if (expected === null) return response;
     let received = 0;
+    let lastReport = 0;
+    const report = (done) => {
+      const now = Date.now();
+      if (!done && now - lastReport < 250) return;
+      lastReport = now;
+      try { onProgress?.({ file, loaded: received, total: expected, done }); } catch { /* never break a download */ }
+    };
+    report(false);
     const reader = response.body.getReader();
     const body = new ReadableStream({
       async pull(controller) {
         try {
           const { done, value } = await reader.read();
           if (done) {
-            if (received !== expected) {
+            report(true);
+            if (expected !== null && received !== expected) {
               controller.error(new Error(`download of ${path.basename(file)} ended early (${received} of ${expected} bytes)`));
             } else {
               controller.close();
@@ -133,12 +143,14 @@ export function guardDownloads(cacheDir) {
             return;
           }
           received += value.byteLength;
+          report(false);
           controller.enqueue(value);
         } catch (err) {
+          report(true);
           controller.error(err);
         }
       },
-      cancel(reason) { return reader.cancel(reason); },
+      cancel(reason) { report(true); return reader.cancel(reason); },
     });
     return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
   };

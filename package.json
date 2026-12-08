@@ -62,6 +62,7 @@
       "package.json",
       "src/**",
       "mcp/**",
+      "build/icon.png",
       "bell.mjs",
       "!**/*.map",
       "!node_modules/onnxruntime-node/bin/napi-v3/darwin/**",

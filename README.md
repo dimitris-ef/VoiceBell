@@ -40,7 +40,7 @@ Download from the [Releases](../../releases) page:
 | Linux (Debian/Ubuntu) | `VoiceBell-x.y.z-amd64.deb` | `sudo apt install ./VoiceBell-*.deb` |
 | Linux | `VoiceBell-x.y.z-x64.tar.gz` | Unpack anywhere, run `voicebell`. |
 
-**First run:** VoiceBell downloads its local models once (about **330 MB** voice + **150 MB** speech-to-text) into its settings folder. After that it works offline. If the download gets cut off, VoiceBell deletes the half-downloaded files and fetches them again on the next start.
+**First run:** VoiceBell downloads its local models once (about **330 MB** voice + **290 MB** speech-to-text). The **Settings** window opens so you can watch the download. After that it works offline. If the download gets cut off, VoiceBell deletes the half-downloaded files and fetches them again on the next start.
 
 > The builds are not code-signed yet, so Windows SmartScreen may warn you. Click "More info" → "Run anyway".
 
@@ -104,19 +104,21 @@ From source, use `"command": "node", "args": ["/path/to/voicebell/mcp/server.mjs
 
 ## Using it
 
-The popup sits in the bottom-right corner and **never steals focus**. The tray icon has mute, voice, speed, tests, and settings.
+The popup sits in the bottom-right corner and **never steals focus**. Click the **⚙ gear** in the popup (or the tray icon → **Settings…**) to change everything below.
+
+![VoiceBell Settings](docs/settings.png)
 
 ### 🎮 Game mode
 
 While a **fullscreen game or app** is in front, VoiceBell **only talks**. It never shows or focuses a window over it, so it can't knock you out of your game. Messages wait, and the popup appears when you leave fullscreen. The voice hotkey still works.
 
 - Works for exclusive fullscreen and borderless-windowed games (Windows).
-- Turn it off with `"quietWhenFullscreen": false` in the settings file.
+- Turn it off in **Settings → General**.
 - Not available on Linux yet.
 
 ### Hotkeys
 
-Each action tries its combos in order; the first one not used by another app wins. The active keys are shown at the bottom of the popup.
+Change them in **Settings → Hotkeys** (click **Change**, then press the new keys). By default each action tries these combos in order, and the first one not used by another app wins. The active keys are shown at the bottom of the popup.
 
 | Action | Keys (in order of preference) |
 |---|---|
@@ -124,7 +126,7 @@ Each action tries its combos in order; the first one not used by another app win
 | 🔁 Repeat the last message | `Ctrl+Alt+R`, `Ctrl+Alt+Y`, `Ctrl+Alt+U` |
 | 👁️ Show / hide the popup | `Ctrl+Alt+B`, `Ctrl+Alt+N` |
 
-- A voice answer is sent after **3 seconds**. Press the talk key again to re-record, or click "Edit instead".
+- A voice answer is sent after **3 seconds** (change it in Settings → General). Press the talk key again to re-record, or click "Edit instead".
 - **■ Stop** (red) stops the voice. The **speaker icon** mutes it (you still get a chime and the popup).
 - A message stops talking as soon as you answer it, dismiss it, or start typing.
 
@@ -139,7 +141,7 @@ Each action tries its combos in order; the first one not used by another app win
 
 Get notifications and questions on your phone through **your own private Telegram bot**.
 
-1. Tray → **Phone (Telegram)** (or run VoiceBell with `--phone-setup`).
+1. **Settings → Phone** (or run VoiceBell with `--phone-setup`).
 2. In Telegram, ask **@BotFather** for a new bot (`/newbot`) and paste its token.
 3. Scan the QR code with your phone and tap **Start**. Only that one chat is accepted.
 
@@ -149,7 +151,7 @@ What you get:
 - Answer with buttons, text, a **voice message**, or photos/files (up to 20 MB).
 - Several questions waiting? Swipe-reply to the one you mean. `/status` lists them.
 - Answering on the phone closes the question on the PC, and the other way around.
-- Tray → **Send to phone**: Always / Only when I'm away (idle 3+ min or locked) / Never.
+- **Settings → Phone**: send Always / Only when I'm away (idle 3+ min or locked) / Never.
 
 Voice notes and voice answers need **ffmpeg** (found automatically on `PATH`; on Windows also WinGet installs).
 
@@ -178,7 +180,18 @@ Body:   { "message": "...", "from": "...", "options": ["Yes", "No"] }
 
 ## Settings
 
-Tray → **Open settings file**. Restart VoiceBell after editing.
+Most settings are in the **Settings** window (⚙ in the popup, or tray → **Settings…**):
+
+| Page | What you can change |
+|---|---|
+| **Models** | Watch downloads, see what's on disk, pick the speech-to-text model, move the model folder, retry a failed load |
+| **Voice** | Voice, speed, mute, test |
+| **General** | Game mode, start at sign-in, reminders, voice-answer delay |
+| **Hotkeys** | Record new hotkeys or reset them |
+| **Phone** | Telegram setup and when to send |
+| **About** | Version, local API address, open the settings file or log |
+
+Everything is saved in a settings file you can also edit by hand (Settings → About → **Open settings file**, then restart VoiceBell).
 
 | | Windows | Linux |
 |---|---|---|
@@ -253,6 +266,8 @@ node scripts/test-mcp.mjs --exe dist/win-unpacked/voicebell.exe
 |---|---|
 | `src/entry.js` | Starts the app, or the MCP server with `--mcp` |
 | `src/main.js` | HTTP server, speech queue, popup, tray, hotkeys |
+| `src/settings.html`, `src/settings.js` | The Settings window |
+| `src/model-cache.js` | Download progress and recovery from broken downloads |
 | `src/ai-worker.js` | Kokoro (voice) and Whisper (speech-to-text) in a worker thread |
 | `src/telegram.js` | The optional phone link |
 | `src/fullscreen.js` | Game mode: detects fullscreen apps (Windows) |

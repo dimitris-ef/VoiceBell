@@ -19,7 +19,7 @@
     header .status { color: var(--muted); font-size: 12px; }
     header button { -webkit-app-region: no-drag; }
     .stop-btn { background: var(--rec); color: white; border: 0; border-radius: 99px; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; animation: pulse 1.2s infinite; }
-    #mute { display: flex; align-items: center; }
+    #mute, #gear { display: flex; align-items: center; }
     #mute.on { color: var(--rec); }
     .icon-btn { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 15px; padding: 2px 6px; border-radius: 6px; }
     .icon-btn:hover { background: var(--card); color: var(--text); }
@@ -79,6 +79,7 @@
       <span class="dot"></span><span class="title">VoiceBell</span><span class="status" id="status"></span>
       <button class="stop-btn" id="stop" title="Stop talking" hidden>■ Stop</button>
       <button class="icon-btn" id="mute" title="Mute voice"></button>
+      <button class="icon-btn" id="gear" title="Settings"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="icon-btn" id="hide" title="Hide (comes back on the next message)">—</button>
     </header>
     <div class="err" id="err" hidden></div>

@@ -18,9 +18,15 @@ function copyText(btn, text) {
 }
 
 // ---------- rendering ----------
+let modelStatus = ''; // e.g. "downloading voice 45%" while models load
+function showStatus() {
+  $('#status').textContent = lastState.muted ? 'muted' : modelStatus;
+}
+bell.on('models', ({ summary }) => { modelStatus = summary || ''; showStatus(); });
+
 bell.on('state', (state) => {
   lastState = state;
-  $('#status').textContent = state.muted ? 'muted' : !state.ttsReady ? 'loading voice…' : !state.sttReady ? 'loading mic…' : '';
+  showStatus();
   const k = state.hotkeys;
   $('#keys').innerHTML = `<kbd>${k.talk}</kbd> talk · <kbd>${k.repeat}</kbd> repeat · <kbd>${k.panel}</kbd> show/hide`;
   $('#clear').hidden = !state.items.some((i) => i.kind !== 'question');
@@ -229,6 +235,7 @@ function resize() {
 new ResizeObserver(resize).observe($('#panel'));
 
 $('#hide').onclick = () => bell.hide();
+$('#gear').onclick = () => bell.openSettings();
 $('#clear').onclick = () => bell.clearDone();
 
 // ---------- audio out ----------
@@ -350,7 +357,7 @@ function startCountdown(id, text) {
   box.className = 'countdown';
   box.innerHTML = '<span></span><button>Edit instead</button>';
   el.append(box);
-  let left = 3;
+  let left = lastState.sendDelaySeconds ?? 3;
   const tick = () => {
     box.querySelector('span').textContent = `Sending “${text}” in ${left}…`;
     if (left-- <= 0) { clearInterval(countdown); countdown = null; box.remove(); bell.answer(id, input ? input.value : text, 'voice', attached.get(id) || []); }

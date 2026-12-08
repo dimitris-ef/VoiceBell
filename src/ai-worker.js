@@ -4,9 +4,12 @@
 //
 // In:  init {cacheDir, sttModel} · speak {id, text, voice, speed} · transcribe {id, audio}
 // Out: tts-ready · stt-ready · init-error {what, message} · log {message}
+//      model-state {what: 'voice'|'stt', state: 'loading'}
+//      model-progress {what, file, loaded, total, done}
 //      audio {id, pcm, sampleRate} · speak-error {id, message}
 //      text {id, text} · transcribe-error {id, message}
 import { parentPort } from 'node:worker_threads';
+import path from 'node:path';
 import { cleanInterrupted, guardDownloads, deleteModel, CORRUPT_RE } from './model-cache.js';
 
 let tts = null;
@@ -48,10 +51,22 @@ async function loadWithRepair(cacheDir, repo, what, load) {
 function init({ cacheDir, sttModel }) {
   const removed = cleanInterrupted(cacheDir);
   if (removed.length) log(`removed ${removed.length} half-downloaded model file(s); they will download again`);
-  guardDownloads(cacheDir);
+  // Which model a downloaded file belongs to, for the progress shown in Settings.
+  const owner = (file) => {
+    for (const [what, repo] of [['voice', KOKORO], ['stt', sttModel]]) {
+      const dir = path.resolve(cacheDir, ...String(repo).split('/')) + path.sep;
+      if (file.startsWith(dir)) return what;
+    }
+    return null;
+  };
+  guardDownloads(cacheDir, ({ file, loaded, total, done }) => {
+    const what = owner(file);
+    if (what) parentPort.postMessage({ type: 'model-progress', what, file: path.basename(file), loaded, total, done });
+  });
   ttsReady = (async () => {
     try {
       const t0 = Date.now();
+      parentPort.postMessage({ type: 'model-state', what: 'voice', state: 'loading' });
       await transformers(cacheDir);
       const { KokoroTTS } = await import('kokoro-js');
       await loadWithRepair(cacheDir, KOKORO, 'voice', async () => {
@@ -68,6 +83,7 @@ function init({ cacheDir, sttModel }) {
   sttReady = ttsReady.then(async () => {
     try {
       const t0 = Date.now();
+      parentPort.postMessage({ type: 'model-state', what: 'stt', state: 'loading' });
       const { pipeline } = await transformers(cacheDir);
       await loadWithRepair(cacheDir, sttModel, 'speech-to-text', async () => {
         asr = await pipeline('automatic-speech-recognition', sttModel, { dtype: 'fp32', device: 'cpu' });

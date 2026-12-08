@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
-const channels = ['state', 'status', 'chime', 'play', 'stop-audio', 'speaking', 'start-recording', 'stop-recording', 'cancel-send'];
+const channels = ['state', 'status', 'models', 'chime', 'play', 'stop-audio', 'speaking', 'start-recording', 'stop-recording', 'cancel-send'];
 
 contextBridge.exposeInMainWorld('bell', {
   on(channel, fn) {
@@ -16,6 +16,7 @@ contextBridge.exposeInMainWorld('bell', {
   countdown: (data) => ipcRenderer.send('send-countdown', data),
   cancelCountdown: () => ipcRenderer.send('cancel-countdown'),
   hide: () => ipcRenderer.send('hide'),
+  openSettings: () => ipcRenderer.send('open-settings'),
   stopVoice: () => ipcRenderer.send('stop-voice'),
   setMuted: (m) => ipcRenderer.send('set-muted', m),
   typing: (id) => ipcRenderer.send('typing', id),
