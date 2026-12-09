@@ -15,13 +15,13 @@
   ],
   "license": "MIT",
   "author": "VoiceBell contributors",
-  "homepage": "https://github.com/OWNER/voicebell#readme",
+  "homepage": "https://github.com/dimitris-ef/VoiceBell#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OWNER/voicebell.git"
+    "url": "git+https://github.com/dimitris-ef/VoiceBell.git"
   },
   "bugs": {
-    "url": "https://github.com/OWNER/voicebell/issues"
+    "url": "https://github.com/dimitris-ef/VoiceBell/issues"
   },
   "main": "src/entry.js",
   "type": "module",

@@ -238,7 +238,7 @@ Environment variables:
 Needs [Node.js](https://nodejs.org) 20+.
 
 ```bash
-git clone https://github.com/OWNER/voicebell.git
+git clone https://github.com/dimitris-ef/VoiceBell.git
 cd voicebell
 npm install
 npm start            # run the app
