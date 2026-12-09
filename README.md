@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo.svg" width="128" alt="VoiceBell logo"></p>
+<p align="center"><img src="docs/logo.png" width="128" alt="VoiceBell logo"></p>
 
 <h1 align="center">VoiceBell</h1>
 
@@ -272,7 +272,7 @@ node scripts/test-mcp.mjs --exe dist/win-unpacked/voicebell.exe
 | `src/model-cache.js` | Download progress and recovery from broken downloads |
 | `src/ai-worker.js` | Kokoro (voice) and Whisper (speech-to-text) in a worker thread |
 | `src/telegram.js` | The optional phone link |
-| `scripts/make-icon.mjs` | Draws the logo, app icon, tray icon and social preview |
+| `scripts/make-icon.mjs` | Makes the app icon, tray icon and social preview from docs/logo.png |
 | `src/fullscreen.js` | Game mode: detects fullscreen apps (Windows) |
 | `mcp/server.mjs` | The MCP server (stdio) |
 | `bell.mjs` | Command-line client |
