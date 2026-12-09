@@ -2,6 +2,10 @@
 
 <h1 align="center">VoiceBell</h1>
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue" alt="License: PolyForm Noncommercial 1.0.0" /></a>
+</p>
+
 **Your AI agents tell you out loud when they finish or need you, and you answer by voice, typing, or from your phone.**
 
 Start a long task in Claude Code (or any MCP client), walk away, and VoiceBell will:
@@ -12,6 +16,8 @@ Start a long task in Claude Code (or any MCP client), walk away, and VoiceBell w
 - 📱 optionally forward everything to **your phone** (Telegram) so you can answer from anywhere
 
 Everything runs on your computer: the voice (Kokoro) and speech-to-text (Whisper) are local and free.
+
+VoiceBell is **source-available**: free for personal and noncommercial use. Commercial use needs permission (see [License & commercial use](#license--commercial-use)).
 
 ---
 
@@ -26,6 +32,7 @@ Everything runs on your computer: the voice (Kokoro) and speech-to-text (Whisper
 - [Privacy](#privacy)
 - [Linux notes](#linux-notes)
 - [Build from source](#build-from-source)
+- [License & commercial use](#license--commercial-use)
 
 ---
 
@@ -279,6 +286,12 @@ node scripts/test-mcp.mjs --exe dist/win-unpacked/voicebell.exe
 
 ---
 
-## License
+## License & commercial use
 
-[MIT](LICENSE)
+VoiceBell is released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is source-available, not "open source" in the OSI sense, because commercial use is not included.
+
+- **Free** for personal, hobby, educational and non-profit use. You may use it, change it and share it for those purposes.
+- **Commercial use needs written permission from the author.** That includes use by businesses, in paid websites or services, and bundling it in paid products. To ask, open a GitHub issue or contact [`dimitris-ef`](https://github.com/dimitris-ef).
+- **Keep the notice.** Every copy, changed or not, must include the license terms (or their URL) and the `Required Notice:` copyright line at the top of [LICENSE](LICENSE).
+
+The voice and speech-to-text models VoiceBell downloads (Kokoro, Whisper) come under their own licenses from their authors.

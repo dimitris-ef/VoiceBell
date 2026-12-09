@@ -13,8 +13,8 @@
     "notifications",
     "electron"
   ],
-  "license": "MIT",
-  "author": "VoiceBell contributors",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "author": "dimitris-ef",
   "homepage": "https://github.com/dimitris-ef/VoiceBell#readme",
   "repository": {
     "type": "git",
