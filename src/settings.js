@@ -103,6 +103,8 @@ function render(s) {
 
   // About
   $('#about-version').textContent = s.version;
+  $('#about-version-pill').textContent = `v${s.version}`;
+  $('#about-links-card').hidden = !s.repoUrl;
   $('#about-api').textContent = `http://127.0.0.1:${s.port}`;
 }
 
@@ -229,6 +231,7 @@ window.addEventListener('blur', () => stopCapture());
 $('#open-config').onclick = () => vb.openPath('config');
 $('#open-log').onclick = () => vb.openPath('log');
 $('#open-data').onclick = () => vb.openPath('data');
+for (const page of ['home', 'releases', 'issues', 'license']) $(`#repo-${page}`).onclick = () => vb.openRepo(page);
 
 // ---------- phone (Telegram) ----------
 function renderPhone(s) {

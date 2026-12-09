@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b8cff"/>
+      <stop offset="1" stop-color="#5b45e6"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.3" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bg)"/>
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#shine)"/>
+  
+    <path d="M 288 642
+             C 320 604, 326 564, 326 492
+             C 326 382, 376 315, 438 315
+             C 500 315, 550 382, 550 492
+             C 550 564, 556 604, 588 642 Z" fill="#fff"/>
+    <rect x="266" y="630" width="344" height="52" rx="26" fill="#fff"/>
+    <circle cx="438" cy="717" r="44" fill="#fff"/>
+    <circle cx="438" cy="303" r="30" fill="#fff"/><path d="M 622.0 367.9 A 222 222 0 0 1 622.0 616.1" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" opacity="0.95"/><path d="M 691.7 320.9 A 306 306 0 0 1 691.7 663.1" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" opacity="0.6"/>
+</svg>

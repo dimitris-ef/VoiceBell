@@ -375,9 +375,13 @@ function openSettings(section = '', focus = true) {
 }
 
 function appIcon() {
-  const p = path.join(here, '..', 'build', 'icon.png');
-  return fs.existsSync(p) ? nativeImage.createFromPath(p) : undefined;
+  return nativeImage.createFromPath(path.join(here, 'logo.png'));
 }
+
+// The project page, from package.json ("homepage"). Settings → About links here.
+const REPO_URL = (() => {
+  try { return String(JSON.parse(fs.readFileSync(path.join(app.getAppPath(), 'package.json'), 'utf8')).homepage || '').replace(/#.*$/, ''); } catch { return ''; }
+})();
 
 let settingsTimer = null;
 function pushSettings() {
@@ -421,6 +425,7 @@ function loginItemOptions() {
 function settingsState() {
   return {
     version: app.getVersion(),
+    repoUrl: REPO_URL,
     platform: process.platform,
     port,
     configPath,
@@ -491,6 +496,11 @@ ipcMain.handle('models-change-folder', async (e, reset) => {
   }
   await changeModelFolder(dir, BrowserWindow.fromWebContents(e.sender));
   return settingsState();
+});
+ipcMain.handle('open-repo', (_e, page) => {
+  if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(REPO_URL)) return;
+  const sub = { home: '', releases: '/releases', issues: '/issues/new', license: '/blob/main/LICENSE' }[page];
+  if (sub !== undefined) shell.openExternal(REPO_URL + sub);
 });
 ipcMain.handle('open-path', (_e, which) => {
   if (which === 'config') shell.openPath(configPath);
@@ -721,16 +731,8 @@ function onFullscreenChange(on) {
 }
 
 function trayIcon() {
-  // 16x16 bell-ish dot drawn by hand (BGRA).
-  const size = 32;
-  const buf = Buffer.alloc(size * size * 4);
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const d = Math.hypot(x - 15.5, y - 15.5);
-    const i = (y * size + x) * 4;
-    if (d < 14) { buf[i] = 0xf7; buf[i + 1] = 0x8b; buf[i + 2] = 0x5b; buf[i + 3] = 255; } // blue-violet
-    if (d < 6) { buf[i] = 255; buf[i + 1] = 255; buf[i + 2] = 255; buf[i + 3] = 255; }
-  }
-  return nativeImage.createFromBitmap(buf, { width: size, height: size });
+  // src/tray.png (+ tray@2x.png for high-DPI screens), made by scripts/make-icon.mjs.
+  return nativeImage.createFromPath(path.join(here, 'tray.png'));
 }
 
 function buildTrayMenu() {

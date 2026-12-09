@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('vb', {
   openModelFolder: () => ipcRenderer.invoke('models-open-folder'),
   changeModelFolder: (reset) => ipcRenderer.invoke('models-change-folder', Boolean(reset)),
   openPath: (which) => ipcRenderer.invoke('open-path', which),
+  openRepo: (page) => ipcRenderer.invoke('open-repo', page),
   pauseHotkeys: () => ipcRenderer.invoke('hotkeys-pause'),
   resumeHotkeys: () => ipcRenderer.invoke('hotkeys-resume'),
   setHotkey: (name, combo) => ipcRenderer.invoke('hotkey-set', { name, combo }),

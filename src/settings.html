@@ -15,7 +15,13 @@
     body { display: flex; }
     nav { width: 178px; flex: none; background: var(--side); border-right: 1px solid var(--line); padding: 18px 10px; display: flex; flex-direction: column; gap: 2px; }
     nav .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; padding: 0 10px 16px; }
-    nav .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    nav .brand img { width: 22px; height: 22px; }
+    .hero { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+    .hero img { width: 84px; height: 84px; }
+    .hero h1 { font-size: 24px; margin: 0 0 4px; }
+    .hero .sub { margin: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .credits { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin: 0; padding-left: 18px; }
     nav button { background: none; border: 0; color: var(--muted); text-align: left; padding: 8px 10px; border-radius: 8px; font: inherit; cursor: pointer; display: flex; align-items: center; gap: 8px; }
     nav button:hover { background: var(--card); color: var(--text); }
     nav button.on { background: var(--card); color: var(--text); }
@@ -82,7 +88,7 @@
 </head>
 <body>
   <nav>
-    <div class="brand"><span class="dot"></span>VoiceBell</div>
+    <div class="brand"><img src="logo.png" alt="" />VoiceBell</div>
     <button data-section="models">Models <span class="badge" id="models-badge"></span></button>
     <button data-section="voice">Voice</button>
     <button data-section="general">General</button>
@@ -248,8 +254,21 @@
 
     <!-- About -->
     <section id="about" hidden>
-      <h1>About</h1>
-      <p class="sub">VoiceBell lets your AI tools talk to you: it reads out when they finish and lets you answer their questions by voice.</p>
+      <div class="hero">
+        <img src="logo.png" alt="VoiceBell logo" />
+        <div>
+          <h1>VoiceBell <span class="pill" id="about-version-pill"></span></h1>
+          <p class="sub">Your AI agents tell you out loud when they finish or need you, and you answer by voice, typing, or from your phone. Everything runs on this computer.</p>
+        </div>
+      </div>
+      <div class="card" id="about-links-card">
+        <div class="links">
+          <button class="ghost" id="repo-home">GitHub page</button>
+          <button class="ghost" id="repo-releases">Check for updates</button>
+          <button class="ghost" id="repo-issues">Report a problem</button>
+          <button class="ghost" id="repo-license">License (MIT)</button>
+        </div>
+      </div>
       <div class="card">
         <div class="field"><span>Version</span><span id="about-version"></span></div>
         <div class="field"><div class="label"><span>Local API</span><span class="muted">AI tools and the MCP server talk to VoiceBell here. Only this computer can reach it.</span></div><span class="path nowrap" id="about-api"></span></div>
@@ -262,6 +281,13 @@
           <button class="ghost" id="open-data">Open data folder</button>
         </div>
         <div class="muted" style="margin-top:10px">Advanced options live in the settings file. Restart VoiceBell after editing it by hand.</div>
+      </div>
+      <div class="card">
+        <h2>Built with</h2>
+        <ul class="credits">
+          <li>Kokoro (voice) and Whisper (speech-to-text), run locally with Transformers.js and ONNX Runtime</li>
+          <li>Electron and the Model Context Protocol SDK</li>
+        </ul>
       </div>
     </section>
   </main>
